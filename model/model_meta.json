@@ -1,0 +1,35 @@
+{
+  "accuracy": 0.944,
+  "cv_mean": 0.9424,
+  "cv_std": 0.0024,
+  "confusion_matrix": [
+    [
+      312,
+      17,
+      1
+    ],
+    [
+      10,
+      602,
+      3
+    ],
+    [
+      5,
+      20,
+      30
+    ]
+  ],
+  "n_train": 4000,
+  "n_test": 1000,
+  "features": [
+    "temperature",
+    "humidity",
+    "wind_speed",
+    "pressure"
+  ],
+  "classes": [
+    "Low",
+    "Medium",
+    "High"
+  ]
+}
