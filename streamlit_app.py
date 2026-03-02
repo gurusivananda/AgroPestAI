@@ -229,16 +229,22 @@ with st.sidebar:
     st.divider()
 
     st.markdown("### 📡 Data Source")
-    use_api = st.toggle("Use Live Weather API", value=False)
 
-    city = "Hyderabad"
-    api_key = ""
+    # ── API key stored securely in Streamlit secrets — users never need to enter it ──
+    try:
+        API_KEY = st.secrets["OPENWEATHER_API_KEY"]
+    except:
+        API_KEY = ""
+
+    city = st.text_input("🏙️ Enter Your City", value="Hyderabad",
+                         placeholder="e.g. Mumbai, Delhi, Chennai")
+    use_api = bool(API_KEY)
+    api_key = API_KEY
+
     if use_api:
-        city    = st.text_input("🏙️ City Name", value="Hyderabad", placeholder="e.g. Mumbai")
-        api_key = st.text_input("🔑 OpenWeather API Key", type="password",
-                                placeholder="Paste your API key here")
-        if not api_key:
-            st.warning("Enter API key to use live data.")
+        st.success("🟢 Live Weather Active")
+    else:
+        st.info("🔵 Running in Demo Mode")
 
     st.divider()
     st.markdown("### 🌱 Crop Selection")
