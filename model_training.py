@@ -106,12 +106,17 @@ def train_and_save():
 def load_model():
     """
     Load the saved model pipeline.
-    Auto-trains if no saved model exists.
+    If the file is missing or was saved with an incompatible
+    scikit-learn version, retrain automatically.
     """
-    if not os.path.exists(MODEL_PATH):
-        print("[ModelLoader] No saved model found. Training now …")
-        pipeline, _ = train_and_save()
-        return pipeline
+    if os.path.exists(MODEL_PATH):
+        try:
+            return joblib.load(MODEL_PATH)
+        except Exception as e:
+            print(f"[ModelLoader] Saved model incompatible ({e}). Retraining...")
+
+    pipeline, _ = train_and_save()
+    return pipeline
     return joblib.load(MODEL_PATH)
 
 
